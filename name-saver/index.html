@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>My Name Saver</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 20% 10%,#243b63 0,transparent 38%),#0b1220;color:#f8fafc;display:grid;place-items:center;padding:22px}.card{width:min(100%,440px);background:#121e31;border:1px solid #31425d;border-radius:25px;padding:28px;box-shadow:0 22px 70px #0008}.tag{color:#8eb8ff;font-size:13px;letter-spacing:2px;font-weight:700}.title{font-size:30px;margin:10px 0 8px}.sub{color:#a9b7cb;line-height:1.55;margin:0 0 25px}label{display:block;font-size:14px;color:#d4deed;margin-bottom:9px}input{width:100%;padding:15px 16px;border:1px solid #405575;border-radius:13px;background:#0b1424;color:white;font-size:17px;outline:none}input:focus{border-color:#78aaff;box-shadow:0 0 0 3px #3b82f633}.actions{display:flex;gap:10px;margin-top:14px}button{border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:700;cursor:pointer}.save{background:#77aaff;color:#081326;flex:1}.clear{background:#293950;color:#e5edf8}.saved{margin-top:24px;padding:17px;border:1px solid #344b6c;border-radius:15px;background:#0c1728}.small{font-size:12px;color:#91a4bf}.name{font-size:23px;font-weight:750;overflow-wrap:anywhere;margin:6px 0}.status{min-height:22px;margin-top:12px;color:#9fd7b4;font-size:13px}.privacy{font-size:12px;color:#8fa1b9;line-height:1.5;margin:20px 0 0}.hide{display:none}
+</style>
+</head>
+<body><main class="card">
+<div class="tag">PERSONAL SPACE</div><h1 class="title">My Name Saver</h1>
+<p class="sub">Apna naam yahan save karo. Jab bhi isi mobile aur isi browser mein website khologe, naam yahin milega.</p>
+<label for="name">Aapka naam</label><input id="name" maxlength="60" placeholder="Apna naam likho" autocomplete="name">
+<div class="actions"><button class="save" id="save">Naam Save Karo</button><button class="clear" id="clear">Delete</button></div>
+<section class="saved"><div class="small">SAVED NAME</div><div class="name" id="savedName">Abhi koi naam save nahi hai</div><div class="small" id="savedAt"></div></section>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<p class="privacy">🔒 Privacy: Naam sirf is browser ke local storage mein save hota hai. GitHub par upload nahi hota aur doosre mobile par automatically nahi dikhega. Browser data clear karne par naam mit sakta hai.</p>
+</main>
+<script>
+const KEY='my-name-saver-v1';const input=document.getElementById('name'),savedName=document.getElementById('savedName'),savedAt=document.getElementById('savedAt'),status=document.getElementById('status');
+function render(){try{const item=JSON.parse(localStorage.getItem(KEY)||'null');if(item&&item.name){savedName.textContent=item.name;input.value=item.name;savedAt.textContent='Saved: '+new Date(item.time).toLocaleString();}else{savedName.textContent='Abhi koi naam save nahi hai';savedAt.textContent='';}}catch(e){savedName.textContent='Storage unavailable';}}
+document.getElementById('save').addEventListener('click',()=>{const name=input.value.trim();if(!name){status.textContent='Pehle apna naam likho.';return;}try{localStorage.setItem(KEY,JSON.stringify({name,time:new Date().toISOString()}));render();status.textContent='Aapka naam save ho gaya!';}catch(e){status.textContent='Save nahi ho paya. Browser storage check karein.';}});
+document.getElementById('clear').addEventListener('click',()=>{localStorage.removeItem(KEY);input.value='';render();status.textContent='Saved naam delete kar diya.';});
+input.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('save').click();});render();
+</script></body></html>
